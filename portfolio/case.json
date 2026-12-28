@@ -126,84 +126,93 @@
   "githubLabel": "Repositório do projeto →",
   "downloads": [
     {
-      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/Grupo-Petropolis---Estrategias-de-Maximizacao-2.docx",
-      "label": "Etapa 5 — t1_14154584_Grupo Petrópolis - Estratégias de Maximização-2.docx",
-      "fileName": "Grupo-Petropolis---Estrategias-de-Maximizacao-2.docx",
-      "kind": "Entrega da etapa",
-      "size": 213087,
-      "external": true
-    },
-    {
       "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/Grupo-Petropolis---Estrategias-de-Maximizacao-1.docx",
-      "label": "Etapa 6 — t1_14319500_Grupo Petrópolis - Estratégias de Maximização (1).docx",
+      "label": "Etapa 6 — Documento executivo final (Estratégias de Maximização)",
       "fileName": "Grupo-Petropolis---Estrategias-de-Maximizacao-1.docx",
-      "kind": "Entrega da etapa",
+      "kind": "Entrega final — Documento executivo",
       "size": 243260,
       "external": true
     },
     {
-      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/GrupoPetropolis_BI.pbix",
+      "href": null,
+      "label": "Etapa 5 — t1_14154584_Grupo Petrópolis - Estratégias de Maximização-2.docx",
+      "fileName": "Grupo-Petropolis---Estrategias-de-Maximizacao-2.docx",
+      "kind": "Entrega da etapa",
+      "size": 213087,
+      "external": true,
+      "requestOnly": true
+    },
+    {
+      "href": null,
       "label": "Etapa 6 — t1_14319501_GrupoPetropolis_BI.pbix",
       "fileName": "GrupoPetropolis_BI.pbix",
       "kind": "Entrega da etapa",
       "size": 3001853,
-      "external": true
+      "external": true,
+      "requestOnly": true
     },
     {
-      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/BI-Fabricante-de-Bebidas-GP.pptx",
+      "href": null,
       "label": "Etapa 7 — t1_14399608_BI Fabricante de Bebidas GP.pptx",
       "fileName": "BI-Fabricante-de-Bebidas-GP.pptx",
       "kind": "Entrega da etapa",
       "size": 2153215,
-      "external": true
+      "external": true,
+      "requestOnly": true
     },
     {
-      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/TemplateProjetoExtensao.docx",
+      "href": null,
       "label": "Etapa 7 — t1_14399609_TemplateProjetoExtensão.docx",
       "fileName": "TemplateProjetoExtensao.docx",
       "kind": "Entrega da etapa",
       "size": 51534,
-      "external": true
+      "external": true,
+      "requestOnly": true
     },
     {
-      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/Grupo-Petropolis---Analise-Estrategica-de-Vendas-2.docx",
+      "href": null,
       "label": "Etapa 3 — t1_13764289_Grupo Petrópolis - Análise Estratégica de Vendas-2.docx",
       "fileName": "Grupo-Petropolis---Analise-Estrategica-de-Vendas-2.docx",
       "kind": "Entrega da etapa",
       "size": 270856,
-      "external": true
+      "external": true,
+      "requestOnly": true
     },
     {
-      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/ArquiteturaBI.atualizado.png",
+      "href": null,
       "label": "Etapa 3 — t1_13764290_ArquiteturaBI.atualizado.png",
       "fileName": "ArquiteturaBI.atualizado.png",
       "kind": "Entrega da etapa",
       "size": 301571,
-      "external": true
+      "external": true,
+      "requestOnly": true
     },
     {
-      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/Grupo-Petropolis---Estrategias-de-Maximizacao.docx",
+      "href": null,
       "label": "Etapa 3 — t2_13764799_Grupo Petrópolis - Estratégias de Maximização.docx",
       "fileName": "Grupo-Petropolis---Estrategias-de-Maximizacao.docx",
       "kind": "Entrega da etapa",
       "size": 271605,
-      "external": true
+      "external": true,
+      "requestOnly": true
     },
     {
-      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/ArquiteturaBI.jpeg",
+      "href": null,
       "label": "Etapa 3 — t2_13764800_ArquiteturaBI.jpeg",
       "fileName": "ArquiteturaBI.jpeg",
       "kind": "Entrega da etapa",
       "size": 97870,
-      "external": true
+      "external": true,
+      "requestOnly": true
     },
     {
-      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/Grupo-Petropolis---Estrategias-de-Maximizacao-1-2.docx",
+      "href": null,
       "label": "Etapa 4 — t1_13878709_Grupo Petrópolis - Estratégias de Maximização-1.docx",
       "fileName": "Grupo-Petropolis---Estrategias-de-Maximizacao-1-2.docx",
       "kind": "Entrega da etapa",
       "size": 276524,
-      "external": true
+      "external": true,
+      "requestOnly": true
     }
   ]
 }
