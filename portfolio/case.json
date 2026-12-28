@@ -1,0 +1,209 @@
+{
+  "id": "eixo3-bi",
+  "archived": false,
+  "caseStudy": true,
+  "plate": "./assets/plates/eixo3-bi.svg",
+  "year": "2025/1",
+  "title": "Grupo Petrópolis — Data Warehouse & Business Intelligence",
+  "area": "BI & Dashboards",
+  "stack": "Power BI, DAX, Power Query, SQL Server, Python, Pandas, Modelagem Dimensional",
+  "status": "Concluído",
+  "equipe": "Projeto acadêmico desenvolvido em equipe; este estudo reúne artefatos coletivos.",
+  "resumo": "Data Warehouse em esquema constelação e painel Power BI para cruzar vendas e participação de mercado (Nielsen) com investimentos em mídia (Monitor) do Grupo Petrópolis.",
+  "artigo": [
+    {
+      "id": "sec-abertura",
+      "titulo": "1) Por que cruzar vendas da Nielsen com investimentos em mídia?",
+      "paragrafos": [
+        "No terceiro eixo de Tecnologia em Banco de Dados na PUC Minas (2025/1), nossa equipe atuou em uma disciplina extensionista voltada ao Grupo Petrópolis, com foco nas equipes de inteligência de mercado, vendas, marketing e trade (especialmente na operação de Boituva, SP). A pergunta prática era direta: como reunir vendas, participação de mercado e investimentos publicitários em um só lugar para acompanhar o retorno das ações no setor cervejeiro?",
+        "O painel entregue trabalha sobre bases consolidadas do Discover (Nielsen), atualizadas até fevereiro de 2025, e do Monitor, atualizadas até janeiro de 2025, concentrando os comparativos principais em quatro fabricantes de referência (Ambev, Grupo Petrópolis, Heineken e Cervejaria Cidade Imperial). O escopo não inclui integração em tempo real via API nem custos internos de fábrica ou ERP."
+      ],
+      "figuras": [
+        {
+          "src": "./assets/petropolis-dashboard-vendas.png",
+          "alt": "Página de Análise de Vendas e Participação de Mercado do Grupo Petrópolis no Power BI, com filtros por UF, família e segmento, indicadores totais, rosca de share e gráficos por fabricante, canal e ano.",
+          "caption": "Visão geral da página de Vendas e Participação de Mercado entregue no Power BI, com filtros por UF, família e segmento."
+        }
+      ]
+    },
+    {
+      "id": "sec-arquitetura-modelo",
+      "titulo": "2) Da arquitetura de ETL ao esquema constelação",
+      "paragrafos": [
+        "Desenhamos a arquitetura em três camadas: coleta das bases Discover e Monitor (por exportação Excel/CSV ou automação Python), transformação em ETL com Pandas e tabelas auxiliares de DePara para padronizar nomes e o formato Mês-Ano antes da carga no SQL Server (dbProjetoBI), e camada analítica no Power BI com ajustes finais no Power Query.",
+        "Durante a construção, o modelo evoluiu de uma proposta inicial de estrela única (FATO_ROI) para um esquema constelação com duas tabelas fato (FATO_NIELSEN com 154.737 linhas e FATO_MONITOR com 44.231 linhas). Separar os dois fatos evita misturar granularidades diferentes (vendas por canal versus investimentos por meio e veículo), mantendo quatro dimensões conformadas em comum: DIM_AREA, DIM_FABRICANTE, DIM_PERIODO e DIM_PRODUTO."
+      ],
+      "figurasEsquerda": [
+        {
+          "src": "./assets/petropolis-arquitetura.png",
+          "alt": "Diagrama de arquitetura de BI entregue na Etapa 3 com três colunas: Coleta e Integração dos Dados, Transformação em ETL (Pandas, Power Query, SQL Server Data Mart Star Schema) e Visualização e Análise no Power BI.",
+          "caption": "Arquitetura de BI entregue na Etapa 3: coleta de dados, ETL com Pandas e Power Query, Data Mart no SQL Server e visualização no Power BI."
+        }
+      ],
+      "posEsquerda": [
+        "Na Etapa 5 também incluímos a dimensão DIM_AREA para separar adequadamente o estado (UF) do recorte regional da Nielsen (Area)."
+      ],
+      "lado": {
+        "codigo": {
+          "titulo": "Power Query M (DIM_PERIODO em dbProjetoBI)",
+          "html": "<span class=\"tok-kw\">let</span>\n    Fonte = Sql.<span class=\"tok-fn\">Database</span>(<span class=\"tok-str\">\"localhost\\SQLEXPRESS\"</span>, <span class=\"tok-str\">\"dbProjetoBI\"</span>),\n    dbo_DIM_PERIODO = Fonte{[Schema=<span class=\"tok-str\">\"dbo\"</span>,Item=<span class=\"tok-str\">\"DIM_PERIODO\"</span>]}[Data],\n    #<span class=\"tok-str\">\"Texto em Maiúscula\"</span> = Table.<span class=\"tok-fn\">TransformColumns</span>(dbo_DIM_PERIODO,{{<span class=\"tok-str\">\"Mes\"</span>, Text.Upper, <span class=\"tok-kw\">type</span> text}}),\n    #<span class=\"tok-str\">\"Texto em Minúscula\"</span> = Table.<span class=\"tok-fn\">TransformColumns</span>(#<span class=\"tok-str\">\"Texto em Maiúscula\"</span>,{{<span class=\"tok-str\">\"Mes\"</span>, Text.Lower, <span class=\"tok-kw\">type</span> text}}),\n    #<span class=\"tok-str\">\"Colunas Removidas\"</span> = Table.<span class=\"tok-fn\">RemoveColumns</span>(#<span class=\"tok-str\">\"Texto em Minúscula\"</span>,{<span class=\"tok-str\">\"AnoMovel\"</span>})\n<span class=\"tok-kw\">in</span>\n    #<span class=\"tok-str\">\"Colunas Removidas\"</span>",
+          "caption": "Trecho real do Power Query M extraído do arquivo GrupoPetropolis_BI.pbix: conexão ao SQL Server local, padronização do mês em minúsculas e remoção da coluna AnoMovel."
+        }
+      },
+      "posFiguras": [
+        {
+          "src": "./assets/petropolis-modelo-dimensional.png",
+          "alt": "Diagrama do modelo dimensional constelação com as tabelas FATO_NIELSEN e FATO_MONITOR conectadas às dimensões DIM_PRODUTO, DIM_AREA, DIM_PERIODO, DIM_FABRICANTE, DIM_CANAL, DIM_CATEGORIA e DIM_INVESTIMENTO.",
+          "caption": "Modelo constelação com nove tabelas e onze relacionamentos M:1 ativos integrando os fatos Nielsen e Monitor."
+        }
+      ]
+    },
+    {
+      "id": "sec-vendas-investimentos",
+      "titulo": "3) Vendas, participação de mercado e distribuição de investimentos",
+      "paragrafos": [
+        "Organizamos o relatório Power BI em quatro páginas (Home, Vendas, Investimento e Desempenho de Marca), ligadas por uma barra superior de ícones. As duas primeiras páginas analíticas compartilham os filtros de UF, Família e Segmento para guiar a leitura do resultado comercial até a alocação de mídia:"
+      ],
+      "bullets": [
+        "Página de Vendas: reúne totais em valor e volume (litros), equilíbrio entre share de valor e share de volume, ranking dos quatro fabricantes, volume por canal e evolução anual.",
+        "Página de Investimentos: destaca o total investido e o ranking entre Heineken, Ambev, Grupo Petrópolis e Cervejaria Cidade Imperial.",
+        "Recorte geográfico e de mídia: apresenta o mapa regional, a curva anual de investimentos e o ranking dos onze meios cadastrados (liderados por TV Aberta, Display Desktop, TV por Assinatura, Rádio e OOH)."
+      ],
+      "figuras": [
+        {
+          "src": "./assets/petropolis-dashboard-investimentos.png",
+          "alt": "Página de Desempenho de Investimentos do Grupo Petrópolis no Power BI com filtros por UF, família e segmento, cartão de investimento total, ranking por fabricante, mapa regional, curva anual e gráfico de colunas por meio.",
+          "caption": "Página de Desempenho de Investimentos no Power BI: ranking por fabricante, mapa regional, curva anual e distribuição por meio."
+        }
+      ]
+    },
+    {
+      "id": "sec-marcas-dax",
+      "titulo": "4) Desempenho de marca e medidas DAX no Power BI",
+      "paragrafos": [
+        "A terceira página (Desempenho de Marca) cruza as duas tabelas fato no nível de família de produto. Além dos filtros de UF, família e segmento, ela inclui seletores próprios de Fabricante e Período (jan/24 a jan/25) para comparar a variação recente de participação e o investimento por marca."
+      ],
+      "bullets": [
+        "Comparativo Dez/24 e Jan/25: dois rankings lado a lado mostram as Top 10 famílias pela medida shareMarca, calculada sobre o volume em litros.",
+        "Evolução e retorno: colunas empilhadas acompanham o investimento mensal por família, enquanto o gráfico combinado coloca vendas em valor (VendasValor) junto ao investimento (ValorInvestido).",
+        "Meio e veículo: o treemap final destaca os Top 20 veículos dentro de cada meio de comunicação."
+      ],
+      "lado": {
+        "codigo": {
+          "titulo": "DAX (GrupoPetropolis_BI.pbix)",
+          "html": "<span class=\"tok-cmt\">-- Participação de volume por família de produto</span>\nshareMarca =\n<span class=\"tok-fn\">DIVIDE</span>(\n    <span class=\"tok-fn\">SUM</span>(FATO_NIELSEN[VendasLT]),\n    <span class=\"tok-fn\">CALCULATE</span>(<span class=\"tok-fn\">SUM</span>(FATO_NIELSEN[VendasLT]), <span class=\"tok-fn\">ALL</span>(DIM_PRODUTO[Familia]))\n)\n\n<span class=\"tok-cmt\">-- Rótulo dinâmico da última competência da base Nielsen</span>\nDataAtualizacaoNielsen =\n<span class=\"tok-kw\">VAR</span> PeriodosNielsen =\n    <span class=\"tok-fn\">CALCULATETABLE</span>(\n        <span class=\"tok-fn\">VALUES</span>(DIM_PERIODO[ChavePeriodo]),\n        FATO_NIELSEN\n    )\n<span class=\"tok-kw\">VAR</span> ChaveMax = <span class=\"tok-fn\">MAXX</span>(PeriodosNielsen, DIM_PERIODO[ChavePeriodo])\n<span class=\"tok-kw\">VAR</span> AnoMax = <span class=\"tok-fn\">INT</span>(ChaveMax / <span class=\"tok-num\">100</span>)\n<span class=\"tok-kw\">VAR</span> MesMax = ChaveMax - (AnoMax * <span class=\"tok-num\">100</span>)\n<span class=\"tok-kw\">RETURN</span>\n<span class=\"tok-str\">\"Números Nielsen atualizados até: \"</span> &amp; <span class=\"tok-fn\">FORMAT</span>(<span class=\"tok-fn\">DATE</span>(AnoMax, MesMax, <span class=\"tok-num\">1</span>), <span class=\"tok-str\">\"mmm-yy\"</span>)",
+          "caption": "Medidas DAX reais extraídas do modelo tabular do .pbix. As variantes shareMarca_Valor e DataAtualizacaoMonitor seguem a mesma lógica."
+        }
+      },
+      "posFiguras": [
+        {
+          "src": "./assets/petropolis-dashboard-marcas.png",
+          "alt": "Página de Análise de Desempenho de Marca no Power BI com filtros por UF, família, segmento e fabricante, dois gráficos de barras Top 10 (Dez/24 e Jan/25), colunas empilhadas de investimento por família, gráfico combinado de vendas versus investimento e treemap por meio e veículo.",
+          "caption": "Página de Análise de Desempenho de Marca: share Top 10 (Dez/24 vs. Jan/25), investimento mensal por família, retorno de vendas sobre investimento e treemap por meio e veículo."
+        }
+      ]
+    },
+    {
+      "id": "sec-proximos-passos",
+      "titulo": "5) Próximos passos",
+      "paragrafos": [
+        "A entrega original de 2025/1 está preservada aqui para documentar como o projeto foi construído. Na documentação executiva e na apresentação final, a equipe registrou os passos naturais de evolução:"
+      ],
+      "bullets": [
+        "Automatizar a coleta recorrente da plataforma Discover (Nielsen) e da base Monitor em Python, reduzindo etapas manuais de exportação em Excel.",
+        "Publicar o modelo no Power BI Service com controle de acesso por papéis (RLS) para as equipes de marketing, marcas e trade.",
+        "Ampliar os indicadores temporais com médias móveis e acompanhamento contínuo de ROI por campanha e região."
+      ]
+    }
+  ],
+  "embedPowerBI": {
+    "titulo": "Painel interativo (Power BI) — espaço reservado",
+    "url": null,
+    "nota": "Espaço reservado para o futuro embed sob demanda via Publish to web (Microsoft 365 E5 Developer). Enquanto a publicação interativa não é ativada, o arquivo original GrupoPetropolis_BI.pbix segue disponível na seção de downloads abaixo."
+  },
+  "github": "https://github.com/camarajordan/grupo-petropolis-dw-bi",
+  "demo": null,
+  "githubLabel": "Repositório do projeto →",
+  "downloads": [
+    {
+      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/Grupo-Petropolis---Estrategias-de-Maximizacao-2.docx",
+      "label": "Etapa 5 — t1_14154584_Grupo Petrópolis - Estratégias de Maximização-2.docx",
+      "fileName": "Grupo-Petropolis---Estrategias-de-Maximizacao-2.docx",
+      "kind": "Entrega da etapa",
+      "size": 213087,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/Grupo-Petropolis---Estrategias-de-Maximizacao-1.docx",
+      "label": "Etapa 6 — t1_14319500_Grupo Petrópolis - Estratégias de Maximização (1).docx",
+      "fileName": "Grupo-Petropolis---Estrategias-de-Maximizacao-1.docx",
+      "kind": "Entrega da etapa",
+      "size": 243260,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/GrupoPetropolis_BI.pbix",
+      "label": "Etapa 6 — t1_14319501_GrupoPetropolis_BI.pbix",
+      "fileName": "GrupoPetropolis_BI.pbix",
+      "kind": "Entrega da etapa",
+      "size": 3001853,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/BI-Fabricante-de-Bebidas-GP.pptx",
+      "label": "Etapa 7 — t1_14399608_BI Fabricante de Bebidas GP.pptx",
+      "fileName": "BI-Fabricante-de-Bebidas-GP.pptx",
+      "kind": "Entrega da etapa",
+      "size": 2153215,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/TemplateProjetoExtensao.docx",
+      "label": "Etapa 7 — t1_14399609_TemplateProjetoExtensão.docx",
+      "fileName": "TemplateProjetoExtensao.docx",
+      "kind": "Entrega da etapa",
+      "size": 51534,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/Grupo-Petropolis---Analise-Estrategica-de-Vendas-2.docx",
+      "label": "Etapa 3 — t1_13764289_Grupo Petrópolis - Análise Estratégica de Vendas-2.docx",
+      "fileName": "Grupo-Petropolis---Analise-Estrategica-de-Vendas-2.docx",
+      "kind": "Entrega da etapa",
+      "size": 270856,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/ArquiteturaBI.atualizado.png",
+      "label": "Etapa 3 — t1_13764290_ArquiteturaBI.atualizado.png",
+      "fileName": "ArquiteturaBI.atualizado.png",
+      "kind": "Entrega da etapa",
+      "size": 301571,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/Grupo-Petropolis---Estrategias-de-Maximizacao.docx",
+      "label": "Etapa 3 — t2_13764799_Grupo Petrópolis - Estratégias de Maximização.docx",
+      "fileName": "Grupo-Petropolis---Estrategias-de-Maximizacao.docx",
+      "kind": "Entrega da etapa",
+      "size": 271605,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/ArquiteturaBI.jpeg",
+      "label": "Etapa 3 — t2_13764800_ArquiteturaBI.jpeg",
+      "fileName": "ArquiteturaBI.jpeg",
+      "kind": "Entrega da etapa",
+      "size": 97870,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/grupo-petropolis-dw-bi/releases/download/v1.0.0/Grupo-Petropolis---Estrategias-de-Maximizacao-1-2.docx",
+      "label": "Etapa 4 — t1_13878709_Grupo Petrópolis - Estratégias de Maximização-1.docx",
+      "fileName": "Grupo-Petropolis---Estrategias-de-Maximizacao-1-2.docx",
+      "kind": "Entrega da etapa",
+      "size": 276524,
+      "external": true
+    }
+  ]
+}
